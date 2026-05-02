@@ -76,7 +76,7 @@ export const ExpensePieChart = () => {
             <Tooltip 
               contentStyle={{ backgroundColor: '#2a2a2a', border: 'none', borderRadius: '8px', color: '#fff' }} 
               itemStyle={{ color: '#fff' }}
-              formatter={(value) => `$${value.toFixed(2)}`}
+              formatter={(value) => `₹${value.toFixed(2)}`}
             />
             <Legend verticalAlign="bottom" height={36}/>
           </PieChart>

@@ -10,7 +10,7 @@ export const Balance = () => {
   return (
     <div className="balance-container card">
       <h4>Your Balance</h4>
-      <h1 className={total < 0 ? 'minus-text' : 'plus-text'}>${total}</h1>
+      <h1 className={total < 0 ? 'minus-text' : 'plus-text'}>₹{total}</h1>
     </div>
   )
 }

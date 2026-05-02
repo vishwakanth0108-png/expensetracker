@@ -17,7 +17,7 @@ export const TransactionList = () => {
           <li key={transaction._id} className={transaction.amount < 0 ? 'minus' : 'plus'}>
             <span className="text">{transaction.text}</span>
             <span className="amount">
-              {transaction.amount < 0 ? '-' : '+'}${Math.abs(transaction.amount)}
+              {transaction.amount < 0 ? '-' : '+'}₹{Math.abs(transaction.amount)}
             </span>
             <button onClick={() => deleteTransaction(transaction._id)} className="delete-btn">x</button>
           </li>

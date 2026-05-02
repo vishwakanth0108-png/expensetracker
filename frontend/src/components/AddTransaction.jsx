@@ -111,7 +111,7 @@ export const AddTransaction = () => {
         )}
 
         <div className="form-control">
-          <label htmlFor="amount">Fare / Amount ($)</label>
+          <label htmlFor="amount">Fare / Amount (₹)</label>
           <input 
             type="number" 
             value={amount} 
