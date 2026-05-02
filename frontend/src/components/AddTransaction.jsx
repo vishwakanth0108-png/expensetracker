@@ -15,7 +15,7 @@ export const AddTransaction = () => {
     if (!amount || amount <= 0) return;
 
     const newTransaction = {
-      text: type === 'expense' ? category : (text || 'Income'),
+      text: type === 'expense' ? (category === 'Other Expenses' ? text : category) : (text || 'Income'),
       amount: type === 'expense' ? -Math.abs(+amount) : Math.abs(+amount),
       category: type === 'expense' ? category : 'Income'
     }
@@ -66,22 +66,37 @@ export const AddTransaction = () => {
 
       <form onSubmit={onSubmit}>
         {type === 'expense' ? (
-          <div className="form-control">
-            <label htmlFor="category">Bill / Particular Category</label>
-            <select 
-              value={category} 
-              onChange={(e) => setCategory(e.target.value)}
-              required
-            >
-              <option value="Groceries">Groceries</option>
-              <option value="Travel">Travel</option>
-              <option value="Gas Charge">Gas Charge</option>
-              <option value="Internet Bills">Internet Bills</option>
-              <option value="Maintenance">Maintenance</option>
-              <option value="Rent">Rent</option>
-              <option value="Miscellaneous">Miscellaneous</option>
-            </select>
-          </div>
+          <>
+            <div className="form-control">
+              <label htmlFor="category">Bill / Particular Category</label>
+              <select 
+                value={category} 
+                onChange={(e) => setCategory(e.target.value)}
+                required
+              >
+                <option value="Groceries">Groceries</option>
+                <option value="Travel">Travel</option>
+                <option value="Gas Charge">Gas Charge</option>
+                <option value="Internet Bills">Internet Bills</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Rent">Rent</option>
+                <option value="Miscellaneous">Miscellaneous</option>
+                <option value="Other Expenses">Other Expenses</option>
+              </select>
+            </div>
+            {category === 'Other Expenses' && (
+              <div className="form-control">
+                <label htmlFor="text">Specify Other Expense</label>
+                <input 
+                  type="text" 
+                  value={text} 
+                  onChange={(e) => setText(e.target.value)} 
+                  placeholder="e.g. Gym Membership, Gadget..." 
+                  required={category === 'Other Expenses'} 
+                />
+              </div>
+            )}
+          </>
         ) : (
           <div className="form-control">
             <label htmlFor="text">Income Source Description</label>

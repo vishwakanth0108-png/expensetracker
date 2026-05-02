@@ -9,7 +9,7 @@ import {
   ResponsiveContainer
 } from 'recharts';
 
-const COLORS = ['#00f2fe', '#4facfe', '#c77dff', '#e0aaff', '#2ecc71', '#e74c3c', '#FFBB28'];
+const COLORS = ['#FF595E', '#FFCA3A', '#8AC926', '#1982C4', '#6A4C93', '#F15BB5', '#00BBF9', '#00F5D4'];
 
 export const ExpensePieChart = () => {
   const { transactions } = useContext(GlobalContext);
